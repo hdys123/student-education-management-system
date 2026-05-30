@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Education Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="page-shell" class="page-shell">
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <div class="sidebar-topbar">
+          <p class="eyebrow" data-i18n="sidebar.project">International Campus Platform</p>
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar">&lt;</button>
+          <button id="language-toggle" class="language-toggle" type="button">中文</button>
+        </div>
+        <h1 data-i18n="sidebar.title">Student Education Management</h1>
+        <p class="sidebar-text" data-i18n="sidebar.text">
+          Bilingual academic operations workspace for students, teachers, and administrative teams across an international campus.
+        </p>
+
+        <section class="campus-card">
+          <p class="eyebrow" data-i18n="sidebar.environmentEyebrow">Campus Environment</p>
+          <h2 data-i18n="sidebar.environmentTitle">Prepared for multilingual teaching and administration</h2>
+          <p data-i18n="sidebar.environmentText">
+            Switch the interface language at any time and support self-service onboarding for both teachers and students.
+          </p>
+        </section>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="login-view" class="panel auth-panel">
+        <div class="panel-header auth-header">
+          <div>
+            <p class="eyebrow" data-i18n="auth.eyebrow">Access</p>
+            <h2 data-i18n="auth.title">Enter the academic system</h2>
+          </div>
+          <span class="auth-badge" data-i18n="auth.badge">Bilingual Campus</span>
+        </div>
+
+        <div class="auth-toggle-row">
+          <button id="show-login-btn" class="tab-btn active" type="button" data-i18n="auth.loginTab">Sign In</button>
+          <button id="show-register-btn" class="tab-btn" type="button" data-i18n="auth.registerTab">Register</button>
+        </div>
+
+        <form id="login-form" class="form-grid form-grid-single">
+          <label>
+            <span data-i18n="auth.username" data-required-label>Username</span>
+            <input name="username" data-i18n-placeholder="auth.usernamePlaceholder" placeholder="Enter username" required />
+          </label>
+          <label>
+            <span data-i18n="auth.password" data-required-label>Password</span>
+            <input name="password" type="password" data-i18n-placeholder="auth.passwordPlaceholder" placeholder="Enter password" required />
+          </label>
+          <button class="primary-btn" type="submit" data-i18n="auth.signIn">Sign In</button>
+        </form>
+
+        <form id="register-form" class="form-grid hidden">
+          <div class="full-span role-selector">
+            <span data-i18n="register.role">Registration Type</span>
+            <div class="segmented-control" id="register-role-control">
+              <button type="button" class="segment-btn active" data-role-option="student" data-i18n="register.studentRole">Student</button>
+              <button type="button" class="segment-btn" data-role-option="teacher" data-i18n="register.teacherRole">Teacher</button>
+            </div>
+          </div>
+
+          <input type="hidden" name="role" value="student" />
+
+          <label>
+            <span data-i18n="register.username" data-required-label>Username</span>
+            <input name="username" data-i18n-placeholder="register.usernamePlaceholder" placeholder="Choose a username" required />
+          </label>
+          <label>
+            <span data-i18n="register.password" data-required-label>Password</span>
+            <input name="password" type="password" data-i18n-placeholder="register.passwordPlaceholder" placeholder="Create a password" required />
+          </label>
+          <label>
+            <span data-i18n="register.fullName" data-required-label>Full Name</span>
+            <input name="fullName" data-i18n-placeholder="register.fullNamePlaceholder" placeholder="Enter your full name" required />
+          </label>
+          <label>
+            <span data-i18n="register.department">Department</span>
+            <select name="departmentId" id="register-department-select">
+              <option value="" data-i18n="register.selectDepartment">Select department</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="register.phone">Phone</span>
+            <input name="phone" data-i18n-placeholder="register.phonePlaceholder" placeholder="Optional" />
+          </label>
+          <label>
+            <span data-i18n="register.email">Email</span>
+            <input name="email" type="email" data-i18n-placeholder="register.emailPlaceholder" placeholder="Optional" />
+          </label>
+
+          <div id="student-fields" class="role-fields role-fields-grid">
+            <label>
+              <span data-i18n="register.studentNo" data-required-label>Student No</span>
+              <input name="studentNo" data-i18n-placeholder="register.studentNoPlaceholder" placeholder="e.g. S2026008" />
+            </label>
+            <label>
+              <span data-i18n="register.major">Major</span>
+              <input name="major" data-i18n-placeholder="register.majorPlaceholder" placeholder="e.g. Software Engineering" />
+            </label>
+            <label>
+              <span data-i18n="register.className">Class</span>
+              <input name="className" data-i18n-placeholder="register.classNamePlaceholder" placeholder="e.g. SE2601" />
+            </label>
+            <label>
+              <span data-i18n="register.enrollmentYear">Enrollment Year</span>
+              <input name="enrollmentYear" type="number" min="2000" max="2100" value="2026" />
+            </label>
+            <label>
+              <span data-i18n="register.gender">Gender</span>
+              <select name="gender">
+                <option value="" data-i18n="register.genderEmpty">Prefer not to say</option>
+                <option value="Male" data-i18n="register.genderMale">Male</option>
+                <option value="Female" data-i18n="register.genderFemale">Female</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="register.birthDate">Birth Date</span>
+              <input name="birthDate" type="date" />
+            </label>
+          </div>
+
+          <div id="teacher-fields" class="role-fields role-fields-grid hidden">
+            <label>
+              <span data-i18n="register.teacherNo" data-required-label>Teacher No</span>
+              <input name="teacherNo" data-i18n-placeholder="register.teacherNoPlaceholder" placeholder="e.g. T2026003" />
+            </label>
+            <label>
+              <span data-i18n="register.titleLabel">Academic Title</span>
+              <input name="title" data-i18n-placeholder="register.titlePlaceholder" placeholder="e.g. Lecturer" />
+            </label>
+            <label>
+              <span data-i18n="register.hireDate">Hire Date</span>
+              <input name="hireDate" type="date" />
+            </label>
+            <label>
+              <span data-i18n="register.expertise">Expertise</span>
+              <input name="expertise" data-i18n-placeholder="register.expertisePlaceholder" placeholder="e.g. Data Systems" />
+            </label>
+          </div>
+
+          <button id="register-submit-btn" class="primary-btn full-span" type="submit" data-i18n="register.submitStudent">Create Student Account</button>
+        </form>
+        <p id="login-message" class="status-line"></p>
+      </section>
+
+      <section id="app-view" class="hidden">
+        <header class="topbar panel">
+          <div>
+            <p class="eyebrow" data-i18n="workspace.dashboardEyebrow">Dashboard</p>
+            <h2 id="welcome-text">Welcome</h2>
+          </div>
+          <div class="topbar-actions">
+            <img id="topbar-avatar" class="topbar-avatar" alt="" />
+            <div class="chip"><span data-i18n="workspace.role">Role</span><strong id="role-badge">-</strong></div>
+            <button id="profile-btn" class="secondary-btn" type="button" data-i18n="workspace.profile">Account</button>
+            <button id="logout-btn" class="secondary-btn" type="button" data-i18n="workspace.logout">Logout</button>
+          </div>
+        </header>
+
+        <section class="metrics-grid" id="metrics-grid"></section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow" data-i18n="workspace.navigationEyebrow">Navigation</p>
+              <h2 data-i18n="workspace.functionalModules">Functional modules</h2>
+            </div>
+          </div>
+          <div id="module-tabs" class="tab-row"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow" data-i18n="workspace.workspaceEyebrow">Workspace</p>
+              <h2 id="module-title">Dashboard</h2>
+            </div>
+            <button id="refresh-btn" class="secondary-btn" type="button" data-i18n="workspace.refresh">Refresh Current Module</button>
+          </div>
+
+          <div id="module-description" class="module-description"></div>
+          <div id="module-filters"></div>
+          <div id="module-actions" class="action-row"></div>
+          <div id="module-form"></div>
+          <div id="module-content"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
